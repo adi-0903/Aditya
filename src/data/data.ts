@@ -251,35 +251,36 @@ export const siteConfig = {
 export const aboutData = {
   eyebrow: "01 / About",
   headline: "Engineer by craft, visual storyteller by curiosity.",
-  storySegments: [
+  storyBadge: "CODE → AI → DIRECTION",
+  storyLeadStart: "I don't just train models — ",
+  storyLeadAccent: "I ship the whole product.",
+  storyChapters: [
     {
-      text: "I started out in ",
-      highlight: false,
+      step: "01",
+      tag: "CS Foundations",
+      title: "B.Tech CSE at LPU → Full-Stack Craft",
+      detail:
+        "Started building Django APIs and fast React interfaces—obsessing over clean schemas, caching, and zero-lag UX.",
     },
     {
-      text: "B.Tech Computer Science at LPU",
-      highlight: true,
+      step: "02",
+      tag: "Production AI",
+      title: "Netpy Technologies, Bangalore",
+      detail:
+        "Wired real-time ML inference into enterprise Django backends, shipping 3+ AI web apps and cutting manual review cycles by ~35%.",
     },
     {
-      text: " building backends and React apps, then fell in love with ",
-      highlight: false,
+      step: "03",
+      tag: "Scale & Story",
+      title: "Teevra Studios + MBA Business Analytics",
+      detail:
+        "Directed 3+ AI microdramas (10+ episodes) & banking ads, now pairing engineering with an MBA in Business Analytics for real business ROI.",
     },
-    {
-      text: "turning ML models into products people actually use",
-      highlight: true,
-    },
-    {
-      text: ". At Netpy Technologies in Bangalore, I wired inference pipelines into production Django APIs and cut manual review cycles by 35%. Along the way, directing corporate campaigns at Teevra Studios pulled me into ",
-      highlight: false,
-    },
-    {
-      text: "generative AI video and visual direction",
-      highlight: true,
-    },
-    {
-      text: "—and now my MBA in Business Analytics ties the code back to real business outcomes.",
-      highlight: false,
-    },
+  ],
+  storyHighlights: [
+    "~35% Review Cycles Cut",
+    "3+ Enterprise AI Apps",
+    "3+ Microdramas · 10+ Eps",
   ],
   stats: [
     {

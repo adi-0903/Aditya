@@ -1,20 +1,23 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  Code2,
   Compass,
   Cpu,
+  Film,
   GraduationCap,
   Layers,
   MapPin,
   Rocket,
   Sparkles,
   Tv,
+  Zap,
 } from "lucide-react";
 import { aboutData, siteConfig } from "@/data/data";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
@@ -29,6 +32,18 @@ export function About() {
   const { scrollTo } = useSmoothScroll();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const storyCardRef = useRef<HTMLElement | null>(null);
+  const [storySpot, setStorySpot] = useState({ x: 50, y: 50, active: false });
+
+  const handleStoryMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reducedMotion || !storyCardRef.current) return;
+    const rect = storyCardRef.current.getBoundingClientRect();
+    setStorySpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
@@ -70,6 +85,12 @@ export function About() {
     <Compass key="compass" className="h-4 w-4 text-accent" aria-hidden="true" />,
   ];
 
+  const chapterIcons = [
+    <Code2 key="code" className="h-4 w-4 text-accent" aria-hidden="true" />,
+    <Zap key="zap" className="h-4 w-4 text-accent" aria-hidden="true" />,
+    <Film key="film" className="h-4 w-4 text-accent" aria-hidden="true" />,
+  ];
+
   return (
     <section
       id="about"
@@ -98,48 +119,116 @@ export function About() {
 
       {/* Bento Grid Layout */}
       <div className="about-bento-grid grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
-        {/* 1. Story Card (wide) */}
-        <article className="about-bento-card flex flex-col justify-between rounded-3xl border border-border bg-surface/70 p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1 hover:border-accent/40 md:col-span-6 lg:col-span-7">
-          <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
-              The Journey
-            </span>
-            <p className="mt-5 text-base sm:text-lg md:text-[1.15rem] leading-[1.75] text-fg/90">
-              {aboutData.storySegments.map((segment, idx) =>
-                segment.highlight ? (
-                  <span key={idx} className="relative inline font-medium text-fg">
-                    <span>{segment.text}</span>
-                    <motion.span
-                      aria-hidden="true"
-                      initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: "some" }}
-                      transition={{
-                        duration: reducedMotion ? 0 : 0.65,
-                        delay: reducedMotion ? 0 : 0.15 + idx * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-accent/80"
-                    />
+        {/* 1. Catchy Editorial Story Card (wide) */}
+        <article
+          ref={storyCardRef}
+          onPointerMove={handleStoryMove}
+          onPointerLeave={() =>
+            setStorySpot((prev) => ({ ...prev, active: false }))
+          }
+          className="about-bento-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface/75 p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1 hover:border-accent/50 md:col-span-6 lg:col-span-7"
+        >
+          {/* Subtle Ambient Glow + Cursor Spotlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              background: `radial-gradient(360px circle at ${storySpot.x}% ${storySpot.y}%, rgba(255, 92, 40, 0.13), transparent 70%)`,
+              opacity: storySpot.active && !reducedMotion ? 1 : 0,
+            }}
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          />
+
+          <div className="relative z-10">
+            {/* Header Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                The Journey
+              </span>
+              <span className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-accent">
+                {aboutData.storyBadge}
+              </span>
+            </div>
+
+            {/* Big Catchy Editorial Hook */}
+            <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-fg">
+              {aboutData.storyLeadStart}
+              <span className="relative inline-block">
+                <span className="animated-gradient-text">
+                  {aboutData.storyLeadAccent}
+                </span>
+                <motion.span
+                  aria-hidden="true"
+                  initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.75,
+                    delay: reducedMotion ? 0 : 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute -bottom-1 left-0 right-0 h-[2px] origin-left bg-accent"
+                />
+              </span>
+            </h3>
+
+            {/* 3 Punchy Visual Chapter Beats */}
+            <div className="mt-6 space-y-3">
+              {aboutData.storyChapters.map((chapter, idx) => (
+                <div
+                  key={chapter.step}
+                  className="group/chap flex items-start gap-3.5 rounded-2xl border border-border bg-bg/70 p-3.5 sm:p-4 transition-colors hover:border-accent/45"
+                >
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-accent transition-colors group-hover/chap:border-accent/50 group-hover/chap:bg-accent/15">
+                    {chapterIcons[idx]}
                   </span>
-                ) : (
-                  <span key={idx} className="text-muted">
-                    {segment.text}
-                  </span>
-                )
-              )}
-            </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[10px] font-bold text-accent">
+                        {chapter.step}
+                      </span>
+                      <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] text-muted">
+                        {chapter.tag}
+                      </span>
+                      <p className="text-sm font-semibold text-fg">
+                        {chapter.title}
+                      </p>
+                    </div>
+                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted">
+                      {chapter.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-border pt-5">
-            {aboutData.certifications.map((cert) => (
-              <span
-                key={cert.title}
-                className="rounded-full border border-border bg-bg/80 px-3 py-1 font-mono text-[11px] text-fg"
-              >
-                {cert.title} · <span className="text-muted">{cert.issuer}</span>
-              </span>
-            ))}
+          {/* Bottom Proof Chips + Certifications */}
+          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+            <div className="flex flex-wrap gap-2">
+              {aboutData.storyHighlights.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[11px] font-semibold text-accent"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {aboutData.certifications.map((cert) => (
+                <span
+                  key={cert.title}
+                  className="rounded-full border border-border bg-bg/80 px-3 py-1 font-mono text-[11px] text-fg"
+                >
+                  {cert.title} · <span className="text-muted">{cert.issuer}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </article>
 
