@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="mm-bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#110E10"/>
+      <stop offset="100%" stop-color="#1E1412"/>
+    </linearGradient>
+    <radialGradient id="mm-glow" cx="30%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#E85D2A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E85D2A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#mm-bg)"/>
+  <rect width="1600" height="1000" fill="url(#mm-glow)"/>
+  <rect x="120" y="120" width="1360" height="760" rx="28" fill="#161314" stroke="#E85D2A" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="180" y="210" fill="#FF8C61" font-family="monospace" font-size="17" letter-spacing="2">REACT + DJANGO REST + CELERY</text>
+  <text x="180" y="310" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">MIND MATRIX</text>
+  <text x="180" y="366" fill="#B5A9A5" font-family="system-ui, sans-serif" font-size="28">Long-form Editorial Series · Community Event Engine</text>
+  <rect x="180" y="430" width="400" height="370" rx="20" fill="#1F1918" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="215" y="465" width="110" height="28" rx="14" fill="#E85D2A" fill-opacity="0.22"/>
+  <text x="234" y="484" fill="#FF8C61" font-family="monospace" font-size="14">SERIES 04</text>
+  <text x="215" y="545" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">Distributed Systems</text>
+  <text x="215" y="584" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">in Practice</text>
+  <rect x="215" y="630" width="330" height="8" rx="4" fill="#2F2624"/>
+  <rect x="215" y="630" width="245" height="8" rx="4" fill="#E85D2A"/>
+  <text x="215" y="675" fill="#A19692" font-family="monospace" font-size="15">6 / 8 CHAPTERS PUBLISHED</text>
+  <rect x="615" y="430" width="390" height="370" rx="20" fill="#1F1918" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="650" y="484" fill="#FF8C61" font-family="monospace" font-size="14">LIVE EVENT QUEUE</text>
+  <text x="650" y="545" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">Systems Design Lab</text>
+  <text x="650" y="592" fill="#A19692" font-family="system-ui, sans-serif" font-size="20">Automated Celery RSVP</text>
+  <text x="650" y="622" fill="#A19692" font-family="system-ui, sans-serif" font-size="20">&amp; PostgreSQL indexing</text>
+  <rect x="650" y="685" width="320" height="65" rx="14" fill="#E85D2A"/>
+  <text x="735" y="726" fill="#09090B" font-family="system-ui, sans-serif" font-size="22" font-weight="700">REGISTER SEAT</text>
+  <rect x="1040" y="430" width="380" height="370" rx="20" fill="#120F10" stroke="#E85D2A" stroke-opacity="0.28"/>
+  <text x="1075" y="484" fill="#A19692" font-family="monospace" font-size="14">POSTGRES + REDIS</text>
+  <rect x="1075" y="520" width="310" height="44" rx="10" fill="#231B1A"/>
+  <rect x="1075" y="580" width="260" height="44" rx="10" fill="#231B1A"/>
+  <rect x="1075" y="640" width="290" height="44" rx="10" fill="#231B1A"/>
+  <rect x="1075" y="700" width="210" height="44" rx="10" fill="#E85D2A" fill-opacity="0.24"/>
+</svg>

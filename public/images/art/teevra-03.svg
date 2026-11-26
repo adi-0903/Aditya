@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="m3-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090B14"/>
+      <stop offset="100%" stop-color="#13172E"/>
+    </linearGradient>
+    <radialGradient id="m3-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#090B14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#m3-bg)"/>
+  <rect width="1200" height="800" fill="url(#m3-glow)"/>
+  <rect width="1200" height="58" fill="#05060B"/>
+  <rect y="742" width="1200" height="58" fill="#05060B"/>
+  <!-- Architectural stage screen & keynote silhouette -->
+  <rect x="190" y="135" width="820" height="440" rx="18" fill="#0E1226" stroke="#818CF8" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M250 430C380 260 540 500 680 310C790 165 890 320 960 250" stroke="#818CF8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M250 470C400 320 560 530 700 350C810 215 900 360 960 300" stroke="#FF5C28" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>
+  <rect x="190" y="612" width="820" height="86" rx="14" fill="#090B14" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="224" y="652" fill="#A5B4FC" font-family="monospace" font-size="14">KEYNOTE OPENER · B2B CORPORATE CAMPAIGN</text>
+  <text x="224" y="680" fill="#F4F3EF" font-family="monospace" font-size="16">HIGGSFIELD MOTION + FLUX RELIGHTING · 00:30 MASTER</text>
+  <text x="54" y="36" fill="#A1A1AA" font-family="monospace" font-size="15">CORPORATE BRAND FILM // ANAMORPHIC 2.39:1</text>
+</svg>

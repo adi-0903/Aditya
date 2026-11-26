@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Editorial Paper Theme */
+  --bg: #f6f4ef;
+  --surface: #ece9e1;
+  --surface-elevated: #ffffff;
+  --fg: #111113;
+  --muted: #52525b;
+  --border: rgba(17, 17, 19, 0.12);
+  --accent: #d94814;
+  --accent-fg: #ffffff;
+  --mesh-1: rgba(217, 72, 20, 0.08);
+  --mesh-2: rgba(17, 17, 19, 0.04);
+}
+
+html.dark {
+  /* Default Obsidian Editorial Theme */
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-elevated: #18181c;
+  --fg: #f4f3ef;
+  --muted: #a1a1aa;
+  --border: rgba(244, 243, 239, 0.11);
+  --accent: #ff5c28;
+  --accent-fg: #09090b;
+  --mesh-1: rgba(255, 92, 40, 0.12);
+  --mesh-2: rgba(99, 102, 241, 0.07);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    font-feature-settings: "ss01" on, "cv02" on;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  /* Accessible visible focus rings across keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Subtle editorial gradient mesh */
+.bg-editorial-mesh {
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, var(--mesh-1) 0%, transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, var(--mesh-2) 0%, transparent 70%),
+    radial-gradient(55% 45% at 50% 90%, var(--mesh-1) 0%, transparent 75%);
+}
+
+/* Subtle radial-masked dot grid for Hero backdrop */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    currentColor 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Animated gradient text effect for highlighted Hero words */
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--accent) 0%,
+    #fbbf24 35%,
+    #f472b6 65%,
+    var(--accent) 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease-in-out infinite;
+}
+
+/* Pure CSS/SVG film grain overlay (zero WebGL, pointer-events-none) */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animated-gradient-text,
+  .animate-spin-slow,
+  .animate-blob-drift,
+  .animate-blob-drift-reverse {
+    animation: none !important;
+  }
+
+  .link-underline::after {
+    transition: none;
+  }
+}
+
+/* Marquee pause on hover for usability */
+.marquee-track:hover .animate-marquee,
+.marquee-track:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Custom pointer cursor active only on fine-pointer desktops */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}

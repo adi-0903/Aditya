@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="va-bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#160B12"/>
+      <stop offset="100%" stop-color="#24101B"/>
+    </linearGradient>
+    <radialGradient id="va-glow" cx="70%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#va-bg)"/>
+  <rect width="1600" height="1000" fill="url(#va-glow)"/>
+  <rect x="120" y="120" width="1360" height="760" rx="28" fill="#1B0E16" stroke="#EC4899" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="180" y="210" fill="#F9A8D4" font-family="monospace" font-size="17" letter-spacing="2">GENERATIVE AI · INDIAN WEDDING COPILOT</text>
+  <text x="180" y="310" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">VIVAH AI</text>
+  <text x="180" y="366" fill="#CFA9BE" font-family="system-ui, sans-serif" font-size="28">Multi-Ritual Planning · Smart Budgets · Vendor Matching</text>
+  <rect x="180" y="435" width="400" height="350" rx="22" fill="#26131E" stroke="#EC4899" stroke-opacity="0.3"/>
+  <text x="220" y="492" fill="#F9A8D4" font-family="monospace" font-size="15">RITUAL TIMELINE</text>
+  <text x="220" y="555" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="26" font-weight="600">01 · Roka &amp; Haldi</text>
+  <text x="220" y="605" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="26" font-weight="600">02 · Sangeet Night</text>
+  <text x="220" y="655" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="26" font-weight="600">03 · Anand Karaj / Pheras</text>
+  <text x="220" y="705" fill="#F9A8D4" font-family="monospace" font-size="16">320 GUESTS · 14 VENDORS SYNCED</text>
+  <rect x="620" y="435" width="800" height="350" rx="22" fill="#140A10" stroke="#EC4899" stroke-opacity="0.25"/>
+  <text x="665" y="492" fill="#CFA9BE" font-family="monospace" font-size="15">AI BUDGET ALLOCATOR</text>
+  <rect x="665" y="535" width="710" height="24" rx="12" fill="#2E1624"/>
+  <rect x="665" y="535" width="480" height="24" rx="12" fill="#EC4899"/>
+  <rect x="665" y="590" width="710" height="24" rx="12" fill="#2E1624"/>
+  <rect x="665" y="590" width="370" height="24" rx="12" fill="#F472B6"/>
+  <rect x="665" y="645" width="710" height="24" rx="12" fill="#2E1624"/>
+  <rect x="665" y="645" width="590" height="24" rx="12" fill="#F9A8D4"/>
+  <text x="665" y="730" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="26" font-weight="600">Collaborative Family Workspace Ready</text>
+</svg>

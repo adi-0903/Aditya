@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="es-bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D0A08"/>
+      <stop offset="100%" stop-color="#1E140E"/>
+    </linearGradient>
+    <radialGradient id="es-glow" cx="72%" cy="34%" r="55%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#es-bg)"/>
+  <rect width="1600" height="1000" fill="url(#es-glow)"/>
+  <rect x="120" y="120" width="1360" height="760" rx="28" fill="#140F0C" stroke="#D97706" stroke-opacity="0.36" stroke-width="1.5"/>
+  <text x="180" y="205" fill="#FBBF24" font-family="monospace" font-size="17" letter-spacing="2">REACT 19 · TYPESCRIPT · EXPRESS · MOTION</text>
+  <text x="180" y="305" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">EMBER &amp; STONE</text>
+  <text x="180" y="362" fill="#C7B6A2" font-family="system-ui, sans-serif" font-size="27">Wood-Fired Steakhouse · Cocktail Alchemy Lab · QR VIP Check-In</text>
+
+  <rect x="180" y="430" width="440" height="365" rx="22" fill="#1D1510" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="218" y="486" fill="#FBBF24" font-family="monospace" font-size="15">01 · VIP RESERVATIONS</text>
+  <text x="218" y="544" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">Host Stand QR Pass</text>
+  <rect x="218" y="588" width="364" height="164" rx="16" fill="#0F0B09" stroke="#FBBF24" stroke-opacity="0.25"/>
+  <rect x="248" y="618" width="96" height="96" rx="10" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="2"/>
+  <text x="372" y="655" fill="#F4F3EF" font-family="monospace" font-size="18">TABLE 14 · 20:30</text>
+  <text x="372" y="692" fill="#C7B6A2" font-family="monospace" font-size="15">HTML VIP PASS SENT</text>
+
+  <rect x="655" y="430" width="375" height="365" rx="22" fill="#1D1510" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="690" y="486" fill="#FBBF24" font-family="monospace" font-size="15">02 · MIXOLOGY</text>
+  <text x="690" y="544" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">Cocktail Alchemy</text>
+  <circle cx="842" cy="665" r="76" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="842" cy="665" r="44" fill="#D97706" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2"/>
+
+  <rect x="1065" y="430" width="355" height="365" rx="22" fill="#1D1510" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="1100" y="486" fill="#FBBF24" font-family="monospace" font-size="15">03 · HEARTH LOUNGE</text>
+  <text x="1100" y="544" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="30" font-weight="600">320kbps Streamer</text>
+  <g fill="#F59E0B">
+    <rect x="1110" y="645" width="14" height="55" rx="7"/>
+    <rect x="1142" y="610" width="14" height="125" rx="7"/>
+    <rect x="1174" y="630" width="14" height="85" rx="7"/>
+    <rect x="1206" y="595" width="14" height="155" rx="7"/>
+    <rect x="1238" y="625" width="14" height="95" rx="7"/>
+    <rect x="1270" y="640" width="14" height="65" rx="7"/>
+  </g>
+</svg>

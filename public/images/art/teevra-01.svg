@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <defs>
+    <linearGradient id="m1-bg" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C0A09"/>
+      <stop offset="55%" stop-color="#221410"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="m1-rim" cx="58%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#FF5C28" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#7C2D12" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#m1-bg)"/>
+  <rect width="900" height="1200" fill="url(#m1-rim)"/>
+  <!-- Anamorphic cinema letterbox bars -->
+  <rect width="900" height="72" fill="#050507"/>
+  <rect y="1128" width="900" height="72" fill="#050507"/>
+  <!-- Cinematic silhouette & dramatic keylight -->
+  <ellipse cx="470" cy="430" rx="145" ry="175" fill="#181210" stroke="#FF8C61" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M250 930C270 700 355 615 470 615C585 615 670 700 690 930" fill="#14100E" stroke="#FF5C28" stroke-opacity="0.3" stroke-width="2"/>
+  <!-- Rain / film atmospheric streaks -->
+  <g stroke="#FDE68A" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="160" y1="180" x2="120" y2="340"/>
+    <line x1="740" y1="210" x2="700" y2="390"/>
+    <line x1="650" y1="140" x2="625" y2="260"/>
+    <line x1="250" y1="300" x2="220" y2="450"/>
+  </g>
+  <!-- Storyboard strip inset -->
+  <rect x="64" y="885" width="772" height="146" rx="16" fill="#09090B" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <rect x="86" y="907" width="150" height="102" rx="10" fill="#1F1512" stroke="#FF5C28" stroke-opacity="0.5"/>
+  <text x="102" y="994" fill="#FF8C61" font-family="monospace" font-size="13">SHOT 01 · WIDE</text>
+  <rect x="254" y="907" width="150" height="102" rx="10" fill="#1F1512" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="270" y="994" fill="#E4E4E7" font-family="monospace" font-size="13">SHOT 02 · OTS</text>
+  <rect x="422" y="907" width="150" height="102" rx="10" fill="#1F1512" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="438" y="994" fill="#E4E4E7" font-family="monospace" font-size="13">SHOT 03 · CU</text>
+  <rect x="590" y="907" width="224" height="102" rx="10" fill="#FF5C28" fill-opacity="0.12" stroke="#FF5C28" stroke-opacity="0.4"/>
+  <text x="610" y="950" fill="#FF8C61" font-family="monospace" font-size="13">CHARACTER LOCKED</text>
+  <text x="610" y="982" fill="#F4F3EF" font-family="monospace" font-size="15">3+ DRAMAS · 10+ EPS</text>
+  <!-- HUD framing -->
+  <path d="M56 136V104H88M812 104H844V136M56 1054V1086H88M812 1086H844V1054" stroke="#F4F3EF" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="64" y="44" fill="#A1A1AA" font-family="monospace" font-size="16">TEEVRA STUDIOS // EPISODIC MICRODRAMA</text>
+  <text x="708" y="44" fill="#FF5C28" font-family="monospace" font-size="16">REC ● 24FPS</text>
+</svg>

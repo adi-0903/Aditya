@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="lj-bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12100B"/>
+      <stop offset="100%" stop-color="#1F190D"/>
+    </linearGradient>
+    <radialGradient id="lj-glow" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#lj-bg)"/>
+  <rect width="1600" height="1000" fill="url(#lj-glow)"/>
+  <rect x="120" y="120" width="1360" height="760" rx="28" fill="#17140D" stroke="#F59E0B" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="180" y="210" fill="#FBBF24" font-family="monospace" font-size="17" letter-spacing="2">VOICE AI KHATA · PUNJAB MERCHANTS</text>
+  <text x="180" y="310" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">LEDGERJI</text>
+  <text x="180" y="366" fill="#C2B89F" font-family="system-ui, sans-serif" font-size="28">Voice + Manual Billing, Inventory &amp; WhatsApp Marketing</text>
+  <rect x="180" y="430" width="660" height="370" rx="22" fill="#211C12" stroke="#F59E0B" stroke-opacity="0.25"/>
+  <text x="220" y="490" fill="#FBBF24" font-family="monospace" font-size="16">VOICE PARSER ACTIVE</text>
+  <g fill="#F59E0B">
+    <rect x="220" y="545" width="12" height="40" rx="6"/>
+    <rect x="246" y="520" width="12" height="90" rx="6"/>
+    <rect x="272" y="505" width="12" height="120" rx="6"/>
+    <rect x="298" y="535" width="12" height="60" rx="6"/>
+    <rect x="324" y="510" width="12" height="110" rx="6"/>
+    <rect x="350" y="530" width="12" height="70" rx="6"/>
+    <rect x="376" y="545" width="12" height="40" rx="6"/>
+  </g>
+  <text x="425" y="562" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="28" font-weight="600">"Harpreet Singh ₹1,450 udhar"</text>
+  <text x="425" y="605" fill="#A69B82" font-family="monospace" font-size="17">→ Parsed: DEBIT · ₹1,450 · SMS Reminder Queued</text>
+  <rect x="220" y="665" width="580" height="90" rx="16" fill="#14110A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="250" y="720" fill="#F4F3EF" font-family="monospace" font-size="24">INVOICE #LJ-4092 · PAID ₹1,450.00</text>
+  <rect x="880" y="430" width="540" height="370" rx="22" fill="#12100A" stroke="#F59E0B" stroke-opacity="0.3"/>
+  <text x="920" y="490" fill="#A69B82" font-family="monospace" font-size="16">DAILY SETTLEMENT</text>
+  <text x="920" y="565" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="64" font-weight="700">₹48,920</text>
+  <text x="920" y="618" fill="#38B068" font-family="monospace" font-size="20">+18.4% REPEAT PROMO LIFT</text>
+  <rect x="920" y="665" width="460" height="90" rx="16" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="955" y="720" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="24" font-weight="600">GST Bill + Campaign Ready</text>
+</svg>

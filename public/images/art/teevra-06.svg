@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <defs>
+    <linearGradient id="m6-bg" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14110D"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="m6-light" cx="62%" cy="32%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#m6-bg)"/>
+  <rect width="900" height="1200" fill="url(#m6-light)"/>
+  <rect x="76" y="110" width="748" height="980" rx="26" fill="#17130E" stroke="#FBBF24" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M160 720C280 420 560 760 740 310" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="34" stroke-linecap="round"/>
+  <path d="M160 790C310 510 570 830 740 390" stroke="#FF5C28" stroke-opacity="0.4" stroke-width="12" stroke-linecap="round"/>
+  <text x="120" y="185" fill="#FDE68A" font-family="monospace" font-size="16" letter-spacing="3">LOOKBOOK MOTION REEL // D2C APPAREL</text>
+  <text x="120" y="945" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="44" font-weight="700">Studio Fashion Ad</text>
+  <text x="120" y="998" fill="#A1A1AA" font-family="monospace" font-size="16">TEXTILE FIDELITY + STUDIO LIGHTING PRESET</text>
+</svg>
