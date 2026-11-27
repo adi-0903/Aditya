@@ -175,7 +175,7 @@ export const siteConfig = {
   heroSubcopy:
     "Shipping real-time computer vision, Llama 3 & Gemini Vision workflows, and sub-200ms Django & Next.js apps—turning complex ML into fast, reliable products.",
   heroStats: [
-    { value: 6, suffix: "+", label: "projects shipped" },
+    { value: 7, suffix: "+", label: "projects shipped" },
     { value: 12, suffix: "", label: "months of internship experience" },
     { value: 20, suffix: "+", label: "technologies" },
   ],
@@ -502,8 +502,42 @@ export const projects: ProjectItem[] = [
     featured: true,
   },
   {
-    id: "mentiq",
+    id: "heritage-brews",
     index: "02",
+    title: "Heritage Brews",
+    tagline:
+      "Archival luxury e-commerce sanctuary celebrating 130 years of Indian tea & coffee",
+    category: "Full-Stack / Luxury E-Commerce",
+    year: "2026",
+    metric:
+      "4 curated shopping wings, Imperial Command admin dashboard & Cloudinary media pipeline",
+    problem:
+      "Artisanal beverage storefronts often feel transactional and fail to connect rare regional harvests, gifting curation, and real-time inventory management.",
+    solution:
+      "Built a React 19 + Vite + Framer Motion frontend paired with Django REST Framework, Neon PostgreSQL, Cloudinary image inscription, JWT + Google OAuth 2.0, and WhatsApp Checkout ordering across Estate Vault, Royal Menu, Sommelier Curations, and Gift Vault modules.",
+    outcome:
+      "Delivered a museum-grade digital storefront with estate-type filtering, depleted Vault Sealed states, patron registry analytics, and unified admin inventory control.",
+    stack: [
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Django REST",
+      "PostgreSQL (Neon)",
+      "Cloudinary",
+      "JWT & Google OAuth",
+    ],
+    liveUrl: "https://heritage-brews.vercel.app/",
+    githubUrl: "https://github.com/adi-0903/Heritage-Brews",
+    image: "/images/projects/heritage-brews.svg",
+    imageAlt:
+      "Heritage Brews luxury Indian tea and coffee e-commerce platform preview",
+    accentColor: "#F4C430",
+    featured: true,
+  },
+  {
+    id: "mentiq",
+    index: "03",
     title: "MentIQ",
     tagline: "Tri-Platform AI E-Learning Ecosystem (iOS, Android & Web)",
     category: "Distributed AI / EdTech",
@@ -535,7 +569,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "mind-matrix",
-    index: "03",
+    index: "04",
     title: "Mind Matrix",
     tagline: "Full-stack blogging, structured series & community events platform",
     category: "Full-Stack Web Platform",
@@ -565,7 +599,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "kisan-sathi",
-    index: "04",
+    index: "05",
     title: "Kisan Sathi",
     tagline: "Offline-first, multilingual AI agritech PWA for Indian farmers",
     category: "Gemini Vision / Offline PWA",
@@ -596,7 +630,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "ai-parking-analytics",
-    index: "05",
+    index: "06",
     title: "AI Parking Analytics",
     tagline: "Aerial/top-down drone parking occupancy detection & live overlays",
     category: "Computer Vision / Drone Analytics",
@@ -619,7 +653,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "face-expression-detector",
-    index: "06",
+    index: "07",
     title: "Face Expression Detector",
     tagline:
       "Real-time multi-model face recognition, emotion & gender detection pipeline",

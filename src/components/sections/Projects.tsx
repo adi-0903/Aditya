@@ -123,9 +123,9 @@ export function Projects() {
             <SplitText text="Products engineered for impact." />
           </h2>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted">
-            Six production builds spanning interactive full-stack web apps,
-            distributed AI EdTech, real-time computer vision, and Gemini Vision
-            agritech.
+            Seven production builds spanning luxury heritage e-commerce,
+            interactive full-stack web apps, distributed AI EdTech, real-time
+            computer vision, and Gemini Vision agritech.
           </p>
 
           {/* Active Project Telemetry Indicator */}

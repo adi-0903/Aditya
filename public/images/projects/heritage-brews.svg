@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="hb-bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#120E0A"/>
+      <stop offset="100%" stop-color="#1E1710"/>
+    </linearGradient>
+    <radialGradient id="hb-glow" cx="72%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#F4C430" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F4C430" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#hb-bg)"/>
+  <rect width="1600" height="1000" fill="url(#hb-glow)"/>
+  <rect x="120" y="120" width="1360" height="760" rx="28" fill="#16110C" stroke="#F4C430" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="180" y="205" fill="#F4C430" font-family="monospace" font-size="17" letter-spacing="2">REACT 19 · DJANGO REST · NEON POSTGRESQL · CLOUDINARY</text>
+  <text x="180" y="305" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">HERITAGE BREWS</text>
+  <text x="180" y="362" fill="#C9BCA8" font-family="system-ui, sans-serif" font-size="27">The Archival Sanctuary · 130-Year Legacy of Indian Tea &amp; Coffee</text>
+
+  <rect x="180" y="430" width="415" height="365" rx="22" fill="#1D160F" stroke="#F4C430" stroke-opacity="0.28"/>
+  <text x="218" y="486" fill="#F4C430" font-family="monospace" font-size="15">01 · ESTATE VAULT</text>
+  <text x="218" y="542" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="28" font-weight="600">Darjeeling &amp; Coorg</text>
+  <rect x="218" y="588" width="339" height="164" rx="16" fill="#120E0A" stroke="#F4C430" stroke-opacity="0.22"/>
+  <rect x="246" y="616" width="124" height="30" rx="15" fill="#F4C430" fill-opacity="0.18"/>
+  <text x="266" y="636" fill="#F4C430" font-family="monospace" font-size="13">FIRST FLUSH</text>
+  <text x="246" y="684" fill="#F4F3EF" font-family="monospace" font-size="17">ESTATE FILTERING · LIVE</text>
+  <text x="246" y="718" fill="#C9BCA8" font-family="monospace" font-size="14">VAULT SEALED PRESERVATION</text>
+
+  <rect x="630" y="430" width="380" height="365" rx="22" fill="#1D160F" stroke="#F4C430" stroke-opacity="0.28"/>
+  <text x="665" y="486" fill="#F4C430" font-family="monospace" font-size="15">02 · ROYAL REGISTRY</text>
+  <text x="665" y="542" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="28" font-weight="600">Sommelier &amp; Hampers</text>
+  <circle cx="820" cy="665" r="76" stroke="#F4C430" stroke-opacity="0.5" stroke-width="2.5"/>
+  <circle cx="820" cy="665" r="46" fill="#F4C430" fill-opacity="0.16" stroke="#F4C430" stroke-width="2"/>
+  <text x="774" y="671" fill="#F4C430" font-family="monospace" font-size="15" font-weight="700">EST. 1896</text>
+
+  <rect x="1045" y="430" width="375" height="365" rx="22" fill="#1D160F" stroke="#F4C430" stroke-opacity="0.28"/>
+  <text x="1080" y="486" fill="#F4C430" font-family="monospace" font-size="15">03 · IMPERIAL COMMAND</text>
+  <text x="1080" y="542" fill="#F4F3EF" font-family="system-ui, sans-serif" font-size="28" font-weight="600">Admin &amp; Media Layer</text>
+  <rect x="1080" y="588" width="305" height="44" rx="10" fill="#2A2016"/>
+  <text x="1102" y="616" fill="#F4F3EF" font-family="monospace" font-size="14">JWT + GOOGLE OAUTH 2.0</text>
+  <rect x="1080" y="646" width="305" height="44" rx="10" fill="#2A2016"/>
+  <text x="1102" y="674" fill="#F4F3EF" font-family="monospace" font-size="14">CLOUDINARY UPLOAD PIPELINE</text>
+  <rect x="1080" y="704" width="305" height="44" rx="10" fill="#F4C430" fill-opacity="0.22"/>
+  <text x="1102" y="732" fill="#F4C430" font-family="monospace" font-size="14">WHATSAPP CHECKOUT PROTOCOL</text>
+</svg>
