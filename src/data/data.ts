@@ -560,6 +560,7 @@ export const projects: ProjectItem[] = [
       "React Native (Expo)",
       "React + Vite",
     ],
+    liveUrl: "https://ment-iq.vercel.app",
     githubUrl: "https://github.com/adi-0903/E-learningApp-MentIQ",
     image: "/images/projects/mentiq.svg",
     imageAlt:
