@@ -64,11 +64,6 @@ export function PortfolioShell() {
       </a>
 
       <div className="relative min-h-screen bg-editorial-mesh">
-        <div
-          aria-hidden="true"
-          className="noise-overlay pointer-events-none fixed inset-0 z-30 opacity-60 mix-blend-overlay"
-        />
-
         <Navbar />
 
         <main id="main-content" className="relative z-10">

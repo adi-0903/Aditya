@@ -108,10 +108,10 @@ html.dark {
   animation: gradient-pan 6s ease-in-out infinite;
 }
 
-/* Pure CSS/SVG film grain overlay (zero WebGL, pointer-events-none) */
+/* Subtle noise texture without expensive full-screen feTurbulence filter */
 .noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  background-repeat: repeat;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
 /* Animated underline link */
@@ -162,11 +162,4 @@ html.dark {
   animation-play-state: paused;
 }
 
-/* Custom pointer cursor active only on fine-pointer desktops */
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
-    cursor: none;
-  }
-}
+/* Native cursor stays 0ms hardware-responsive across all devices */

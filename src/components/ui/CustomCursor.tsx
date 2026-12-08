@@ -1,16 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type CursorMode = "default" | "link" | "project" | "art";
 
 export function CustomCursor() {
   const reducedMotion = useReducedMotion();
-  const cursorRef = useRef<HTMLDivElement | null>(null);
-  const [enabled, setEnabled] = useState(false);
-  const [mode, setMode] = useState<CursorMode>("default");
-  const [visible, setVisible] = useState(false);
+  const ringRef = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -20,84 +18,151 @@ export function CustomCursor() {
     ).matches;
     if (!isFinePointer) return;
 
-    setEnabled(true);
-    document.body.classList.add("has-custom-cursor");
+    const ring = ringRef.current;
+    const labelEl = labelRef.current;
+    if (!ring || !labelEl) return;
 
-    const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const target = { x: pos.x, y: pos.y };
+    let posX = -100;
+    let posY = -100;
+    let targetX = -100;
+    let targetY = -100;
+    let currentScale = 1;
+    let targetScale = 1;
     let rafId = 0;
+    let active = false;
+    let currentMode: CursorMode = "default";
 
-    const onPointerMove = (e: PointerEvent) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      setVisible(true);
+    const applyMode = (nextMode: CursorMode) => {
+      if (nextMode === currentMode) return;
+      currentMode = nextMode;
+
+      const isPill = nextMode === "project" || nextMode === "art";
+      if (isPill) {
+        targetScale = 1;
+        ring.style.width = "104px";
+        ring.style.height = "34px";
+        ring.style.backgroundColor = "var(--accent)";
+        ring.style.borderColor = "var(--accent)";
+        ring.style.color = "var(--accent-fg)";
+        labelEl.textContent = nextMode === "project" ? "CASE STUDY" : "INSPECT";
+        labelEl.style.opacity = "1";
+      } else if (nextMode === "link") {
+        targetScale = 1.45;
+        ring.style.width = "28px";
+        ring.style.height = "28px";
+        ring.style.backgroundColor = "rgba(255, 122, 26, 0.14)";
+        ring.style.borderColor = "var(--accent)";
+        labelEl.textContent = "";
+        labelEl.style.opacity = "0";
+      } else {
+        targetScale = 1;
+        ring.style.width = "26px";
+        ring.style.height = "26px";
+        ring.style.backgroundColor = "transparent";
+        ring.style.borderColor = "rgba(255, 140, 36, 0.55)";
+        labelEl.textContent = "";
+        labelEl.style.opacity = "0";
+      }
     };
 
-    const onPointerLeave = () => setVisible(false);
+    const tick = () => {
+      const dx = targetX - posX;
+      const dy = targetY - posY;
+      const ds = targetScale - currentScale;
+
+      posX += dx * 0.36;
+      posY += dy * 0.36;
+      currentScale += ds * 0.3;
+
+      ring.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(
+        1
+      )}px, 0) translate3d(-50%, -50%, 0) scale(${currentScale.toFixed(3)})`;
+
+      if (
+        Math.abs(dx) > 0.25 ||
+        Math.abs(dy) > 0.25 ||
+        Math.abs(ds) > 0.005
+      ) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        active = true;
+        posX = targetX;
+        posY = targetY;
+        ring.style.opacity = "1";
+      }
+      scheduleTick();
+    };
+
+    const onPointerLeave = () => {
+      active = false;
+      ring.style.opacity = "0";
+    };
 
     const onMouseOver = (e: MouseEvent) => {
       const targetEl = e.target as HTMLElement | null;
       if (!targetEl) return;
+
       const cursorTrigger = targetEl.closest<HTMLElement>("[data-cursor]");
       if (cursorTrigger) {
-        const nextMode = cursorTrigger.dataset.cursor as CursorMode;
-        setMode(nextMode || "link");
+        const nextMode = (cursorTrigger.dataset.cursor as CursorMode) || "link";
+        applyMode(nextMode);
+        scheduleTick();
         return;
       }
-      if (targetEl.closest("a, button, input, textarea, [role='button']")) {
-        setMode("link");
-        return;
-      }
-      setMode("default");
-    };
 
-    const loop = () => {
-      pos.x += (target.x - pos.x) * 0.18;
-      pos.y += (target.y - pos.y) * 0.18;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate3d(-50%, -50%, 0)`;
+      if (targetEl.closest("a, button, input, textarea, select, [role='button']")) {
+        applyMode("link");
+      } else {
+        applyMode("default");
       }
-      rafId = window.requestAnimationFrame(loop);
+      scheduleTick();
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.addEventListener("mouseleave", onPointerLeave);
-    document.addEventListener("mouseover", onMouseOver);
-    rafId = window.requestAnimationFrame(loop);
+    document.addEventListener("mouseleave", onPointerLeave, { passive: true });
+    document.addEventListener("mouseover", onMouseOver, { passive: true });
 
     return () => {
-      document.body.classList.remove("has-custom-cursor");
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
       document.removeEventListener("mouseover", onMouseOver);
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [reducedMotion]);
 
-  if (!enabled || reducedMotion) return null;
-
-  const isPill = mode === "project" || mode === "art";
-  const label = mode === "project" ? "CASE STUDY" : mode === "art" ? "INSPECT" : "";
+  if (reducedMotion) return null;
 
   return (
     <div
-      ref={cursorRef}
+      ref={ringRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full transition-[width,height,background-color,opacity,border-color] duration-200 ease-out will-change-transform ${
-        visible ? "opacity-100" : "opacity-0"
-      } ${
-        isPill
-          ? "h-9 px-4 bg-accent text-accent-fg shadow-lg"
-          : mode === "link"
-          ? "h-10 w-10 border border-accent bg-accent/15 backdrop-blur-[2px]"
-          : "h-4 w-4 border border-fg/60 bg-fg/20"
-      }`}
+      style={{
+        width: "26px",
+        height: "26px",
+        opacity: 0,
+        borderColor: "rgba(255, 140, 36, 0.55)",
+      }}
+      className="pointer-events-none fixed left-0 top-0 z-[90] hidden items-center justify-center rounded-full border transition-[opacity,background-color,border-color] duration-150 will-change-transform md:flex"
     >
-      {isPill && (
-        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap">
-          {label}
-        </span>
-      )}
+      <span
+        ref={labelRef}
+        style={{ opacity: 0 }}
+        className="font-mono text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap transition-opacity duration-150"
+      />
     </div>
   );
 }

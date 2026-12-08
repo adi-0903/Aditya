@@ -31,10 +31,10 @@ export function SmoothScrollProvider({
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.72,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
@@ -71,7 +71,7 @@ export function SmoothScrollProvider({
   const scrollTo = useCallback(
     (target: string | HTMLElement | number) => {
       if (lenisRef.current && !reducedMotion) {
-        lenisRef.current.scrollTo(target, { offset: -72, duration: 1.1 });
+        lenisRef.current.scrollTo(target, { offset: -72, duration: 0.8 });
         return;
       }
 

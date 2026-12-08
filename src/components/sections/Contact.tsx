@@ -42,8 +42,8 @@ const CONFETTI_PARTICLES = [
 export function Contact() {
   const reducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const spotlightRef = useRef<HTMLDivElement | null>(null);
   const timersRef = useRef<number[]>([]);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
 
   useEffect(() => {
     return () => {
@@ -138,11 +138,14 @@ export function Contact() {
   };
 
   const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || !cardRef.current) return;
+    if (reducedMotion || !cardRef.current || !spotlightRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
+    spotlightRef.current.style.background = `radial-gradient(420px circle at ${x.toFixed(
+      1
+    )}% ${y.toFixed(1)}%, rgba(200, 255, 0, 0.08), transparent 70%)`;
+    spotlightRef.current.style.opacity = "1";
   };
 
   const validateFields = () => {
@@ -217,10 +220,10 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden border-t border-border py-20 sm:py-28"
     >
-      {/* Ambient Radial Mesh Glow */}
+      {/* Ambient Radial Mesh Glow (zero-cost radial gradient) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/12 blur-[120px]"
+        className="pointer-events-none absolute -bottom-32 left-1/2 -z-10 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,92,40,0.14)_0%,transparent_70%)]"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -462,9 +465,9 @@ export function Contact() {
             <div
               ref={cardRef}
               onPointerMove={handleCardPointerMove}
-              onPointerLeave={() =>
-                setSpotlight((prev) => ({ ...prev, active: false }))
-              }
+              onPointerLeave={() => {
+                if (spotlightRef.current) spotlightRef.current.style.opacity = "0";
+              }}
               style={{ colorScheme: "dark" }}
               className="relative min-h-[560px] overflow-hidden rounded-3xl border border-white/12 bg-[#08080a] text-[#f5f5f5] shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
             >
@@ -499,11 +502,9 @@ export function Contact() {
 
               {/* Cursor-Tracking Spotlight Glow */}
               <div
+                ref={spotlightRef}
                 aria-hidden="true"
-                style={{
-                  background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, rgba(200, 255, 0, 0.08), transparent 70%)`,
-                  opacity: spotlight.active && !reducedMotion ? 1 : 0,
-                }}
+                style={{ opacity: 0 }}
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300"
               />
 

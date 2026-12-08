@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface TiltCardProps {
@@ -16,22 +16,38 @@ export function TiltCard({
 }: TiltCardProps) {
   const reducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const [transform, setTransform] = useState("perspective(1100px) rotateX(0deg) rotateY(0deg)");
+  const rafRef = useRef<number>(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * maxTilt * 2;
-    const rotateX = (0.5 - py) * maxTilt * 2;
-    setTransform(
-      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`
-    );
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) return;
+
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = cardRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      const rotateY = (px - 0.5) * maxTilt * 2;
+      const rotateX = (0.5 - py) * maxTilt * 2;
+      el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(
+        2
+      )}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
   };
 
   const handleMouseLeave = () => {
-    setTransform("perspective(1100px) rotateX(0deg) rotateY(0deg)");
+    if (rafRef.current) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transform =
+        "perspective(1100px) rotateX(0deg) rotateY(0deg)";
+    }
   };
 
   return (
@@ -43,8 +59,8 @@ export function TiltCard({
         reducedMotion
           ? undefined
           : {
-              transform,
-              transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+              transform: "perspective(1100px) rotateX(0deg) rotateY(0deg)",
+              transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
             }
       }
       className={`will-change-transform ${className}`}
