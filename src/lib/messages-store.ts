@@ -1,8 +1,10 @@
 import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
+import { del, get, list, put } from "@vercel/blob";
 
 export type StorageMode =
+  | "vercel-blob"
   | "upstash-redis"
   | "supabase"
   | "local-file"
@@ -36,9 +38,43 @@ export interface StorageStatus {
 }
 
 const REDIS_HASH_KEY = "portfolio:contact:messages";
+const BLOB_PREFIX = "messages/";
 const MAX_MESSAGES = 500;
 
 let localWriteQueue: Promise<unknown> = Promise.resolve();
+
+function hasVercelBlob(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+}
+
+function getBlobPathname(id: string): string {
+  return `${BLOB_PREFIX}${id}.json`;
+}
+
+async function readBlobMessage(pathname: string): Promise<ContactMessage | null> {
+  try {
+    const result = await get(pathname, {
+      access: "private",
+      useCache: false,
+    });
+    if (!result || result.statusCode !== 200 || !result.stream) {
+      return null;
+    }
+    const text = await new Response(result.stream).text();
+    return JSON.parse(text) as ContactMessage;
+  } catch {
+    return null;
+  }
+}
+
+async function writeBlobMessage(record: ContactMessage): Promise<void> {
+  await put(getBlobPathname(record.id), JSON.stringify(record), {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  });
+}
 
 function getUpstashConfig(): { url: string; token: string } | null {
   const url =
@@ -79,6 +115,13 @@ function getLocalFilePath(): { filePath: string; isTmp: boolean } {
 }
 
 export function getStorageInfo(): StorageStatus {
+  if (hasVercelBlob()) {
+    return {
+      mode: "vercel-blob",
+      persistent: true,
+      label: "Vercel Private Blob (Persistent Cloud Storage)",
+    };
+  }
   if (getUpstashConfig()) {
     return {
       mode: "upstash-redis",
@@ -198,6 +241,11 @@ export async function saveMessage(input: {
     delivery: input.delivery,
   };
 
+  if (status.mode === "vercel-blob") {
+    await writeBlobMessage(record);
+    return { message: record, status };
+  }
+
   if (status.mode === "upstash-redis") {
     await upstashCommand(["HSET", REDIS_HASH_KEY, record.id, JSON.stringify(record)]);
     return { message: record, status };
@@ -245,6 +293,14 @@ export async function updateMessageDelivery(
 ): Promise<void> {
   const status = getStorageInfo();
 
+  if (status.mode === "vercel-blob") {
+    const msg = await readBlobMessage(getBlobPathname(id));
+    if (!msg) return;
+    msg.delivery = delivery;
+    await writeBlobMessage(msg);
+    return;
+  }
+
   if (status.mode === "upstash-redis") {
     const raw = await upstashCommand<string | null>(["HGET", REDIS_HASH_KEY, id]);
     if (!raw) return;
@@ -282,6 +338,15 @@ export async function listMessages(): Promise<{
   status: StorageStatus;
 }> {
   const status = getStorageInfo();
+
+  if (status.mode === "vercel-blob") {
+    const { blobs } = await list({ prefix: BLOB_PREFIX, limit: MAX_MESSAGES });
+    const loaded = await Promise.all(
+      blobs.map((b) => readBlobMessage(b.pathname))
+    );
+    const valid = loaded.filter((m): m is ContactMessage => m !== null);
+    return { messages: sortNewestFirst(valid), status };
+  }
 
   if (status.mode === "upstash-redis") {
     const raw = await upstashCommand<string[] | Record<string, string> | null>([
@@ -359,6 +424,14 @@ export async function markMessageRead(
 ): Promise<ContactMessage | null> {
   const status = getStorageInfo();
 
+  if (status.mode === "vercel-blob") {
+    const msg = await readBlobMessage(getBlobPathname(id));
+    if (!msg) return null;
+    msg.read = read;
+    await writeBlobMessage(msg);
+    return msg;
+  }
+
   if (status.mode === "upstash-redis") {
     const raw = await upstashCommand<string | null>(["HGET", REDIS_HASH_KEY, id]);
     if (!raw) return null;
@@ -420,6 +493,11 @@ export async function markMessageRead(
 
 export async function deleteMessage(id: string): Promise<boolean> {
   const status = getStorageInfo();
+
+  if (status.mode === "vercel-blob") {
+    await del(getBlobPathname(id));
+    return true;
+  }
 
   if (status.mode === "upstash-redis") {
     const deleted = await upstashCommand<number>(["HDEL", REDIS_HASH_KEY, id]);

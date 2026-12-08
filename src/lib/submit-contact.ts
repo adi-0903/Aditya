@@ -63,7 +63,6 @@ export async function submitContactForm(
           subject: `[Portfolio · ${payload.subject}] from ${payload.name}`,
           from_name: "Aditya Singhal Portfolio",
           message: fullMessage,
-          botcheck: false,
         }),
       });
 
