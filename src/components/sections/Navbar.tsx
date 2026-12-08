@@ -30,6 +30,12 @@ export function Navbar() {
     scrollTo(href);
   };
 
+  const handleOpenHireModal = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    window.dispatchEvent(new CustomEvent("portfolio:open-hire-modal"));
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md">
       <nav
@@ -100,8 +106,8 @@ export function Navbar() {
           </button>
 
           <MagneticButton
-            href="#contact"
-            onClick={(e) => handleAnchor(e, "#contact")}
+            type="button"
+            onClick={handleOpenHireModal}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-accent-fg transition-transform hover:brightness-110"
           >
             <span>Hire me</span>
@@ -147,14 +153,14 @@ export function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={(e) => handleAnchor(e, "#contact")}
+              <button
+                type="button"
+                onClick={handleOpenHireModal}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-fg"
               >
                 <span>Hire me</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </motion.div>
         )}
