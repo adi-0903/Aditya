@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { ContactMessage, StorageStatus } from "@/lib/messages-store";
 import type { EmailConfigStatus } from "@/lib/email-delivery";
+import NotificationInbox from "@/components/NotificationInbox";
 
 interface InboxClientProps {
   initialConfigured: boolean;
@@ -375,6 +376,7 @@ export function InboxClient({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <NotificationInbox />
             <button
               type="button"
               onClick={() => void fetchMessages()}
