@@ -3,6 +3,7 @@ import {
   Bricolage_Grotesque,
   Inter,
   JetBrains_Mono,
+  Playfair_Display,
 } from "next/font/google";
 import { siteConfig } from "@/data/data";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -24,6 +25,12 @@ const sansFont = Inter({
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+const serifFont = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -128,7 +135,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`dark ${displayFont.variable} ${sansFont.variable} ${monoFont.variable} ${serifFont.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">

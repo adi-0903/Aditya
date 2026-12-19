@@ -1,386 +1,399 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
-  ChevronDown,
-  Clapperboard,
   Cpu,
+  Database,
+  Eye,
+  Image as ImageIcon,
   Layers,
+  Play,
   Smartphone,
+  Zap,
 } from "lucide-react";
-import {
-  CapabilityGroup,
-  capabilitiesData,
-} from "@/data/data";
+import { CapabilityGroup, capabilitiesData } from "@/data/data";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { SplitText } from "@/components/ui/SplitText";
 
-gsap.registerPlugin(ScrollTrigger);
-
-function CapabilityIcon({ id }: { id: CapabilityGroup["id"] }) {
+function CapabilityTileIcon({ id }: { id: CapabilityGroup["id"] }) {
   if (id === "ai") return <Cpu className="h-5 w-5" aria-hidden="true" />;
   if (id === "fullstack")
     return <Layers className="h-5 w-5" aria-hidden="true" />;
   if (id === "mobile-realtime")
     return <Smartphone className="h-5 w-5" aria-hidden="true" />;
-  return <Clapperboard className="h-5 w-5" aria-hidden="true" />;
+  return <ImageIcon className="h-5 w-5" aria-hidden="true" />;
 }
 
-function SpotlightCapabilityCard({
+function MeterBrandIcon({ name }: { name: string }) {
+  if (name.startsWith("Python")) {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+        <path
+          fill="#3776AB"
+          d="M11.9 2C8.9 2 9.1 3.3 9.1 3.3v1.4h3v.5H7.8S5.5 5 5.5 8.1c0 3.1 2 3 2 3h1.2V9.6s-.1-2 2-2h3.4s1.9 0 1.9-1.8V3.7S16.3 2 11.9 2zm-1.6 1.1c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7z"
+        />
+        <path
+          fill="#FFD43B"
+          d="M12.1 22c3 0 2.8-1.3 2.8-1.3v-1.4h-3v-.5h4.3s2.3.2 2.3-2.9c0-3.1-2-3-2-3h-1.2v1.5s.1 2-2 2H9.9s-1.9 0-1.9 1.8v2.1S7.7 22 12.1 22zm1.6-1.1c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7z"
+        />
+      </svg>
+    );
+  }
+  if (name.startsWith("React")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className="h-5 w-5 shrink-0"
+        fill="none"
+        stroke="#61DAFB"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1.9" fill="#61DAFB" stroke="none" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" />
+      </svg>
+    );
+  }
+  if (name.startsWith("LLMs")) {
+    return <Eye className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />;
+  }
+  if (name.startsWith("PostgreSQL")) {
+    return (
+      <Database className="h-5 w-5 shrink-0 text-[#ff8430]" aria-hidden="true" />
+    );
+  }
+  if (name.startsWith("Generative AI")) {
+    return (
+      <Play
+        className="h-5 w-5 shrink-0 text-violet-400"
+        strokeWidth={2.2}
+        aria-hidden="true"
+      />
+    );
+  }
+  return <Zap className="h-5 w-5 shrink-0 text-indigo-400" aria-hidden="true" />;
+}
+
+const COMPACT_SUBTITLES: Record<CapabilityGroup["id"], string> = {
+  ai: "Production LLM systems, vision pipelines and real-time inference.",
+  fullstack: "Resilient APIs and scalable web platforms, built for production.",
+  "mobile-realtime":
+    "Offline-first mobile experiences and low-latency communication.",
+  genai: "Commercial AI films, visual campaigns and reusable brand systems.",
+};
+
+const COMPACT_TOOLS: Record<CapabilityGroup["id"], string[]> = {
+  ai: ["Python", "LLMs & RAG", "YOLOv8 / OpenCV", "Gemini Vision", "ML Inference"],
+  fullstack: [
+    "Django REST",
+    "FastAPI",
+    "React / Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Celery & Redis",
+    "CI/CD",
+  ],
+  "mobile-realtime": [
+    "React Native (Expo)",
+    "WebRTC / LiveKit",
+    "Jitsi & WebSockets",
+    "Offline PWAs",
+    "IndexedDB",
+  ],
+  genai: [
+    "Higgsfield",
+    "Adobe Firefly",
+    "Flux",
+    "Midjourney",
+    "Parameterized Pipelines",
+  ],
+};
+
+function CapabilityCard({
   group,
-  isExpanded,
+  showPractice,
   onToggle,
-  onHoverOpen,
-  onHoverClose,
 }: {
   group: CapabilityGroup;
-  isExpanded: boolean;
-  onToggle: () => void;
-  onHoverOpen: () => void;
-  onHoverClose: () => void;
+  showPractice: boolean;
+  onToggle?: () => void;
 }) {
   const { scrollTo } = useSmoothScroll();
-  const reducedMotion = useReducedMotion();
-  const cardRef = useRef<HTMLElement | null>(null);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (reducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
-  };
-
-  const handlePointerLeave = () => {
-    setSpotlight((prev) => ({ ...prev, active: false }));
-    onHoverClose();
-  };
 
   return (
     <article
-      ref={cardRef}
-      onPointerMove={handlePointerMove}
-      onMouseEnter={onHoverOpen}
-      onMouseLeave={handlePointerLeave}
-      className={`cap-bento-card group relative overflow-hidden rounded-3xl border border-border bg-surface/70 p-6 sm:p-8 transition-colors duration-300 hover:border-accent/50 ${group.spanClass}`}
+      onClick={onToggle}
+      role={onToggle ? "button" : undefined}
+      tabIndex={onToggle ? 0 : undefined}
+      onKeyDown={
+        onToggle
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggle();
+              }
+            }
+          : undefined
+      }
+      className={`group rounded-2xl border border-[#ff7a1a]/30 bg-[linear-gradient(115deg,rgba(18,12,9,0.9)_0%,rgba(10,9,8,0.88)_62%,rgba(18,11,7,0.9)_100%)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_-20px_rgba(0,0,0,0.95)] backdrop-blur-md transition-all duration-300 hover:border-[#ff8e3a]/65 ${
+        onToggle ? "cursor-pointer" : ""
+      } sm:px-5 sm:py-4`}
     >
-      {/* Cursor-tracking Spotlight Radial Glow */}
-      <div
-        aria-hidden="true"
-        style={{
-          background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 92, 40, 0.14), transparent 70%)`,
-          opacity: spotlight.active && !reducedMotion ? 1 : 0,
-        }}
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-      />
-
-      <div className="relative z-10 flex h-full flex-col justify-between">
-        <div>
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-accent/15 text-accent">
-                <CapabilityIcon id={group.id} />
-              </span>
-              <div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-fg">
-                  {group.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
-                  {group.outcome}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={onToggle}
-              aria-expanded={isExpanded}
-              aria-label={`${isExpanded ? "Collapse" : "Expand"} ${group.title} proof projects`}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-bg/80 text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-300 ${
-                  isExpanded ? "rotate-180 text-accent" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
-
-          {/* Tool Chips */}
-          <div className="mt-5 flex flex-wrap gap-2">
-            {group.tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-full border border-border bg-bg/80 px-3 py-1 font-mono text-[11px] text-fg/90"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
+      <div className="flex items-start gap-3.5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ff7a1a]/40 bg-[#ff7a1a]/[0.08] text-[#ff8732]">
+          <CapabilityTileIcon id={group.id} />
+        </span>
+        <div className="min-w-0">
+          <h3 className="font-display text-[15px] font-bold uppercase tracking-[0.04em] text-white sm:text-[15.5px]">
+            {group.title}
+          </h3>
+          <p className="mt-0.5 text-[11.5px] leading-snug text-white/60 sm:text-[12px]">
+            {COMPACT_SUBTITLES[group.id]}
+          </p>
         </div>
-
-        {/* Expandable Proof List Linked to Projects */}
-        <AnimatePresence initial={false}>
-          {isExpanded && (
-            <motion.div
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="mt-6 space-y-2.5 border-t border-border pt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                  Proof in Production
-                </p>
-                {group.proofs.map((proof) => (
-                  <a
-                    key={proof.summary}
-                    href={proof.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo(proof.href);
-                    }}
-                    className="group/proof flex items-start justify-between gap-3 rounded-2xl border border-border bg-bg/70 px-4 py-3 text-xs leading-relaxed text-fg/90 transition-colors hover:border-accent/60"
-                  >
-                    <span>{proof.summary}</span>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
-                      <span>{proof.projectLabel}</span>
-                      <ArrowUpRight
-                        className="h-3 w-3 transition-transform group-hover/proof:translate-x-0.5 group-hover/proof:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {!isExpanded && (
-          <button
-            type="button"
-            onClick={onToggle}
-            className="mt-5 inline-flex items-center gap-1.5 self-start font-mono text-[11px] text-muted transition-colors hover:text-accent"
-          >
-            <span>Hover or click to see {group.proofs.length} shipped examples</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        )}
       </div>
+
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {COMPACT_TOOLS[group.id].map((tool) => (
+          <span
+            key={tool}
+            className="rounded-full border border-white/14 bg-white/[0.04] px-2.5 py-[2px] text-[10px] font-medium text-white/80"
+          >
+            {tool}
+          </span>
+        ))}
+      </div>
+
+      {showPractice && (
+        <div className="mt-3 border-t border-white/10 pt-2.5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#ff8732]">
+            In Practice
+          </p>
+          <ul className="mt-1.5 space-y-1">
+            {group.proofs.map((proof) => (
+              <li key={proof.summary}>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    scrollTo(proof.href);
+                  }}
+                  className="flex items-start gap-2 text-left text-[11px] leading-[1.35] text-white/75 transition-colors hover:text-white"
+                >
+                  <Play
+                    aria-hidden="true"
+                    className="mt-[3px] h-2.5 w-2.5 shrink-0 fill-[#ff7a1a] text-[#ff7a1a]"
+                  />
+                  <span>{proof.summary}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </article>
   );
 }
 
 export function Skills() {
   const reducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const processLineRef = useRef<HTMLDivElement | null>(null);
-  const [pinnedId, setPinnedId] = useState<string | null>("ai");
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [expandedCompactId, setExpandedCompactId] = useState<string | null>(
+    null
+  );
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      // Stagger bento capability cards with blur-to-sharp reveal
-      gsap.fromTo(
-        ".cap-bento-card",
-        { opacity: 0, y: 26, scale: 0.96, filter: "blur(6px)" },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          filter: "blur(0px)",
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "filter",
-          scrollTrigger: {
-            trigger: ".cap-bento-grid",
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
-
-      // Draw-on-scroll process line (Understand -> Design -> Build -> Ship)
-      if (processLineRef.current) {
-        gsap.fromTo(
-          processLineRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".process-strip",
-              start: "top 82%",
-              end: "top 45%",
-              scrub: true,
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const rowOneItems = [
-    ...capabilitiesData.marqueeRowOne,
-    ...capabilitiesData.marqueeRowOne,
-  ];
-  const rowTwoItems = [
-    ...capabilitiesData.marqueeRowTwo,
-    ...capabilitiesData.marqueeRowTwo,
-  ];
+  const aiGroup = capabilitiesData.groups.find((g) => g.id === "ai");
+  const fullstackGroup = capabilitiesData.groups.find(
+    (g) => g.id === "fullstack"
+  );
+  const mobileGroup = capabilitiesData.groups.find(
+    (g) => g.id === "mobile-realtime"
+  );
+  const genaiGroup = capabilitiesData.groups.find((g) => g.id === "genai");
 
   return (
     <section
       id="skills"
-      ref={sectionRef}
       aria-labelledby="skills-heading"
-      className="border-t border-border py-20 sm:py-28"
+      className="relative overflow-hidden bg-[#050507] text-white lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
-          {capabilitiesData.eyebrow}
-        </p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute -right-24 -top-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,115,24,0.16)_0%,transparent_72%)] blur-2xl" />
+        <div className="absolute -bottom-24 left-[20%] h-[300px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,110,20,0.12)_0%,transparent_72%)] blur-2xl" />
+        <svg
+          viewBox="0 0 1440 900"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          className="absolute inset-0 h-full w-full opacity-40"
+        >
+          <defs>
+            <linearGradient id="capArc" x1="0.4" y1="0" x2="1" y2="0.6">
+              <stop offset="0%" stopColor="#ff7a1a" stopOpacity="0" />
+              <stop offset="55%" stopColor="#ff8a2a" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#ff5500" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M720 120 Q 1160 -20 1460 220"
+            stroke="url(#capArc)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M960 880 Q 1260 720 1460 440"
+            stroke="url(#capArc)"
+            strokeWidth="1"
+            opacity="0.6"
+          />
+        </svg>
+      </div>
 
-        <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 pb-5 pt-20 sm:px-7 lg:pb-4 lg:pt-[74px]">
+        <div className="mb-3.5">
+          <div className="flex items-center gap-2.5 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#ff8a36] sm:text-[11px]">
+            <span className="h-2 w-2 rounded-full bg-[#ff7a1a] shadow-[0_0_10px_#ff7a1a]" />
+            <span>05 / Capabilities</span>
+            <span
+              aria-hidden="true"
+              className="h-px w-24 bg-gradient-to-r from-[#ff7a1a]/65 to-transparent"
+            />
+          </div>
+
           <h2
             id="skills-heading"
-            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-fg"
+            className="mt-1.5 font-display text-[1.95rem] font-bold leading-[1.06] tracking-[-0.025em] text-white sm:text-[2.4rem] lg:text-[2.6rem]"
           >
-            <SplitText text={capabilitiesData.headline} />
+            Four disciplines.{" "}
+            <span className="text-[#ff6f1e] drop-shadow-[0_0_24px_rgba(255,111,30,0.38)]">
+              One end-to-end builder.
+            </span>
           </h2>
-          <p className="max-w-md text-sm sm:text-base text-muted">
-            {capabilitiesData.subcopy}
+
+          <p className="mt-1 text-[12px] text-white/62 sm:text-[12.5px]">
+            Engineering intelligent products and cinematic AI experiences—from
+            architecture to deployment.
           </p>
         </div>
 
-        {/* 1. Bento-Style 4 Capability Cards with Spotlight + Expandable Project Proofs */}
-        <div className="cap-bento-grid mt-12 grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
-          {capabilitiesData.groups.map((group) => {
-            const isExpanded = pinnedId === group.id || hoveredId === group.id;
-            return (
-              <SpotlightCapabilityCard
-                key={group.id}
-                group={group}
-                isExpanded={isExpanded}
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start">
+          <div className="flex flex-col gap-3">
+            {aiGroup && <CapabilityCard group={aiGroup} showPractice />}
+            {mobileGroup && (
+              <CapabilityCard
+                group={mobileGroup}
+                showPractice={expandedCompactId === mobileGroup.id}
                 onToggle={() =>
-                  setPinnedId((prev) => (prev === group.id ? null : group.id))
-                }
-                onHoverOpen={() => setHoveredId(group.id)}
-                onHoverClose={() =>
-                  setHoveredId((prev) => (prev === group.id ? null : prev))
+                  setExpandedCompactId((prev) =>
+                    prev === mobileGroup.id ? null : mobileGroup.id
+                  )
                 }
               />
-            );
-          })}
+            )}
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {fullstackGroup && (
+              <CapabilityCard
+                group={fullstackGroup}
+                showPractice={expandedCompactId === fullstackGroup.id}
+                onToggle={() =>
+                  setExpandedCompactId((prev) =>
+                    prev === fullstackGroup.id ? null : fullstackGroup.id
+                  )
+                }
+              />
+            )}
+            {genaiGroup && <CapabilityCard group={genaiGroup} showPractice />}
+          </div>
         </div>
 
-        {/* 2. Honest Animated Skill Meters (Proficiency Dots + Glowing Scroll-Fill Line) */}
-        <div className="mt-14 rounded-3xl border border-border bg-surface/60 p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        <div className="mt-3 rounded-2xl border border-[#ff7a1a]/30 bg-[linear-gradient(100deg,rgba(18,12,9,0.9)_0%,rgba(10,9,8,0.88)_55%,rgba(18,11,7,0.9)_100%)] px-4 py-3 backdrop-blur-md sm:px-5">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-[3px] rounded-full bg-[#ff7a1a]"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff9340]">
                 Proficiency Matrix
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                Honest production depth—from daily expert systems to active working knowledge.
-              </p>
+              </span>
             </div>
-            <div className="flex flex-wrap gap-3 font-mono text-[11px] text-muted">
+
+            <div className="flex flex-wrap items-center gap-3 text-[10.5px] text-white/70">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-accent" /> Expert
+                <span className="h-2 w-2 rounded-full bg-[#ff6f1e]" />
+                Expert
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" /> Advanced
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                Advanced
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-sky-400" /> Working knowledge
+                <span className="h-2 w-2 rounded-full bg-sky-400" />
+                Working Knowledge
               </span>
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {capabilitiesData.skillMeters.map((item, idx) => {
-              const badgeColor =
+              const badgeCls =
                 item.level === "Expert"
-                  ? "text-accent border-accent/35 bg-accent/10"
+                  ? "border-[#ff7a1a]/45 bg-[#ff7a1a]/12 text-[#ff9a4a]"
                   : item.level === "Advanced"
-                  ? "text-amber-400 border-amber-400/35 bg-amber-400/10"
-                  : "text-sky-400 border-sky-400/35 bg-sky-400/10";
+                    ? "border-amber-400/45 bg-amber-400/12 text-amber-300"
+                    : "border-sky-400/45 bg-sky-400/12 text-sky-300";
+
+              const barCls =
+                item.level === "Expert"
+                  ? "from-[#ff5a14] via-[#ff7a1a] to-[#ffb366]"
+                  : item.level === "Advanced"
+                    ? "from-[#d97706] via-[#f59e0b] to-[#fde68a]"
+                    : "from-[#0284c7] via-[#38bdf8] to-[#7dd3fc]";
 
               return (
                 <div
                   key={item.name}
-                  className="rounded-2xl border border-border bg-bg/75 p-4"
+                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#090808]/85 px-3 py-2"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-fg">{item.name}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                        {item.category}
+                  <MeterBrandIcon name={item.name} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-[11.5px] font-semibold text-white">
+                        {item.name}
                       </p>
+                      <span
+                        className={`shrink-0 rounded-full border px-2 py-[1px] text-[9px] font-medium ${badgeCls}`}
+                      >
+                        {item.level === "Working knowledge"
+                          ? "Working Knowledge"
+                          : item.level}
+                      </span>
                     </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${badgeColor}`}
-                    >
-                      {item.level}
-                    </span>
-                  </div>
 
-                  {/* Proficiency Dots */}
-                  <div className="mt-3.5 flex items-center justify-between gap-3">
-                    <div
-                      className="flex items-center gap-1.5"
-                      aria-label={`${item.name}: ${item.level} (${item.dots} of 5)`}
-                    >
-                      {[1, 2, 3, 4, 5].map((dot) => (
-                        <motion.span
-                          key={dot}
-                          initial={reducedMotion ? undefined : { scale: 0.4, opacity: 0.3 }}
-                          whileInView={reducedMotion ? undefined : { scale: 1, opacity: 1 }}
+                    <div className="mt-1.5 flex items-center gap-2.5">
+                      <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+                        <motion.div
+                          initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
                           viewport={{ once: true, amount: "some" }}
                           transition={{
-                            duration: 0.3,
-                            delay: reducedMotion ? 0 : idx * 0.05 + dot * 0.04,
+                            duration: reducedMotion ? 0 : 0.65,
+                            delay: reducedMotion ? 0 : idx * 0.05,
+                            ease: [0.22, 1, 0.36, 1],
                           }}
-                          className={`h-2 w-2 rounded-full ${
-                            dot <= item.dots ? "bg-accent" : "bg-border"
-                          }`}
+                          style={{ width: `${item.progress}%` }}
+                          className={`h-full origin-left rounded-full bg-gradient-to-r ${barCls}`}
                         />
-                      ))}
+                      </div>
+                      <span className="shrink-0 font-mono text-[10px] text-white/65">
+                        {item.dots}/5
+                      </span>
                     </div>
-                    <span className="font-mono text-[10px] text-muted">
-                      {item.dots}/5
-                    </span>
-                  </div>
-
-                  {/* Thin Glowing Scroll-Fill Line */}
-                  <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-border">
-                    <motion.div
-                      initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: "some" }}
-                      transition={{
-                        duration: reducedMotion ? 0 : 0.85,
-                        delay: reducedMotion ? 0 : 0.1 + idx * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      style={{ width: `${item.progress}%` }}
-                      className="h-full origin-left bg-accent shadow-[0_0_10px_var(--accent)]"
-                    />
                   </div>
                 </div>
               );
@@ -388,83 +401,33 @@ export function Skills() {
           </div>
         </div>
 
-        {/* 3. "How I Work" Mini Process Strip with Self-Drawing Line */}
-        <div className="process-strip mt-14 rounded-3xl border border-border bg-surface/50 p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            How I Work
-          </p>
+        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-[#ff7a1a]/30 bg-[linear-gradient(100deg,rgba(18,12,9,0.9)_0%,rgba(10,9,8,0.88)_55%,rgba(18,11,7,0.9)_100%)] px-4 py-3 backdrop-blur-md lg:flex-row lg:items-center lg:gap-6 lg:px-5">
+          <div className="flex shrink-0 items-center gap-2.5 lg:w-[140px]">
+            <span
+              aria-hidden="true"
+              className="h-4 w-[3px] rounded-full bg-[#ff7a1a]"
+            />
+            <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff9340]">
+              How I Work
+            </span>
+          </div>
 
-          <div className="relative mt-6">
-            {/* Static track + animated self-drawing connector line on desktop */}
+          <div className="relative grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             <div
               aria-hidden="true"
-              className="absolute left-0 right-0 top-5 hidden h-px bg-border lg:block"
+              className="pointer-events-none absolute left-4 right-8 top-3 hidden h-px bg-gradient-to-r from-[#ff7a1a]/70 via-[#ff7a1a]/45 to-transparent lg:block"
             />
-            <div
-              ref={processLineRef}
-              aria-hidden="true"
-              className="absolute left-0 right-0 top-5 hidden h-[2px] origin-left bg-accent will-change-transform lg:block"
-            />
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {capabilitiesData.processSteps.map((step) => (
-                <div key={step.index} className="relative flex flex-col">
-                  <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-accent bg-bg font-mono text-xs font-bold text-accent">
-                    {step.index}
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-fg">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted">
-                    {step.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 4. Two-Row Opposite-Direction Marquee (Single Row on Mobile, Color on Hover) */}
-      <div className="mt-14 space-y-0">
-        <div className="marquee-track relative flex overflow-hidden border-y border-border bg-surface/40 py-4">
-          <div className="animate-marquee flex shrink-0 items-center gap-8 pr-8 will-change-transform">
-            {rowOneItems.map((logo, idx) => (
-              <div
-                key={`${logo.name}-${idx}`}
-                className="group/logo flex items-center gap-3 transition-colors"
-              >
-                <span
-                  style={{ borderColor: logo.color, color: logo.color }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border bg-bg font-mono text-[11px] font-bold grayscale opacity-65 transition-all duration-300 group-hover/logo:grayscale-0 group-hover/logo:opacity-100"
-                >
-                  {logo.badge}
+            {capabilitiesData.processSteps.map((step) => (
+              <div key={step.index} className="relative">
+                <span className="relative z-10 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#ff8430] bg-[#0b0908] font-mono text-[10px] font-semibold text-[#ff9b4a] shadow-[0_0_10px_rgba(255,122,26,0.35)]">
+                  {step.index}
                 </span>
-                <span className="font-display text-lg sm:text-2xl font-semibold text-fg/80 whitespace-nowrap transition-colors group-hover/logo:text-fg">
-                  {logo.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Second Row: Hidden on mobile (< sm) so mobile stays a clean single row */}
-        <div className="marquee-track relative hidden overflow-hidden border-b border-border bg-surface/25 py-4 sm:flex">
-          <div className="animate-marquee-reverse flex shrink-0 items-center gap-8 pr-8 will-change-transform">
-            {rowTwoItems.map((logo, idx) => (
-              <div
-                key={`${logo.name}-${idx}`}
-                className="group/logo flex items-center gap-3 transition-colors"
-              >
-                <span
-                  style={{ borderColor: logo.color, color: logo.color }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border bg-bg font-mono text-[11px] font-bold grayscale opacity-65 transition-all duration-300 group-hover/logo:grayscale-0 group-hover/logo:opacity-100"
-                >
-                  {logo.badge}
-                </span>
-                <span className="font-display text-lg sm:text-2xl font-semibold text-fg/80 whitespace-nowrap transition-colors group-hover/logo:text-fg">
-                  {logo.name}
-                </span>
+                <h3 className="mt-1.5 font-display text-[12px] font-bold uppercase tracking-[0.06em] text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-0.5 text-[10.5px] leading-snug text-white/60">
+                  {step.detail}
+                </p>
               </div>
             ))}
           </div>
