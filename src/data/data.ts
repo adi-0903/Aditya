@@ -621,7 +621,7 @@ export const projects: ProjectItem[] = [
       "IndexedDB (idb-keyval)",
       "PWA",
     ],
-    liveUrl: "https://kisan-saathi-zboa.onrender.com/",
+    liveUrl: "https://kisan-sathi-75ul.onrender.com/",
     githubUrl: "https://github.com/adi-0903/Kisan-sathi",
     image: "/images/projects/kisan-sathi.svg",
     imageAlt:
