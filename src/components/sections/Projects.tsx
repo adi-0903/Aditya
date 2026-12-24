@@ -70,8 +70,8 @@ const PROJECT_META: Record<string, ProjectMeta> = {
     primaryLabel: "Live Site",
   },
   "kisan-sathi": {
-    image: "/images/projects/kisan-sathi-showcase.jpg",
-    imageAlt: "Kisan Sathi smartphone scanning crop leaf in golden field light",
+    image: "/images/projects/kisan-sathi-logo.png",
+    imageAlt: "Kisan Sathi official logo — green and gold wheat held by caring hands",
     shortDescription:
       "Offline-first multilingual AI agritech PWA with Gemini Vision diagnosis.",
     compactTags: ["Gemini Vision", "React 19", "IndexedDB", "PWA"],
@@ -318,13 +318,23 @@ export function Projects() {
                 aria-label={`View case study for ${project.title}`}
                 className="group relative flex min-h-[164px] cursor-pointer overflow-hidden rounded-2xl border border-[#ff7a1a]/32 bg-[linear-gradient(115deg,rgba(18,12,9,0.9)_0%,rgba(11,9,8,0.88)_62%,rgba(20,12,7,0.9)_100%)] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_-20px_rgba(0,0,0,0.95)] backdrop-blur-md transition-all duration-300 hover:border-[#ff8e3a]/75 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_26px_rgba(255,115,24,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a1a] sm:gap-3"
               >
-                <div className="relative h-[142px] w-[128px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10] sm:h-[146px] sm:w-[43%]">
+                <div
+                  className={`relative h-[142px] w-[128px] shrink-0 overflow-hidden rounded-xl border border-white/10 sm:h-[146px] sm:w-[43%] ${
+                    project.id === "kisan-sathi"
+                      ? "bg-[radial-gradient(circle_at_center,rgba(35,107,56,0.52)_0%,rgba(6,22,12,0.98)_76%)]"
+                      : "bg-[#0d0d10]"
+                  }`}
+                >
                   <Image
                     src={project.image}
                     alt={project.imageAlt}
                     fill
                     sizes="(max-width: 768px) 40vw, 220px"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className={`transition-transform duration-500 ease-out group-hover:scale-105 ${
+                      project.id === "kisan-sathi"
+                        ? "object-contain p-3.5 drop-shadow-[0_6px_18px_rgba(0,0,0,0.55)]"
+                        : "object-cover"
+                    }`}
                   />
                   <span className="absolute left-1.5 top-1.5 rounded-full border border-white/15 bg-black/65 px-1.5 py-[1px] font-mono text-[9px] text-white/90 backdrop-blur-sm">
                     {project.index}
@@ -605,13 +615,23 @@ export function Projects() {
                     tabIndex={0}
                     className="group cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-white/[0.03] text-left transition hover:border-[#ff7a1a]/60"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                    <div
+                      className={`relative aspect-[16/10] w-full overflow-hidden ${
+                        item.id === "kisan-sathi"
+                          ? "bg-[radial-gradient(circle_at_center,rgba(35,107,56,0.52)_0%,rgba(6,22,12,0.98)_76%)]"
+                          : "bg-black"
+                      }`}
+                    >
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 320px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={`transition-transform duration-500 group-hover:scale-105 ${
+                          item.id === "kisan-sathi"
+                            ? "object-contain p-5 drop-shadow-[0_8px_22px_rgba(0,0,0,0.55)]"
+                            : "object-cover"
+                        }`}
                       />
                     </div>
                     <div className="p-3.5">

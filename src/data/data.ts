@@ -623,9 +623,8 @@ export const projects: ProjectItem[] = [
     ],
     liveUrl: "https://kisan-sathi-75ul.onrender.com/",
     githubUrl: "https://github.com/adi-0903/Kisan-sathi",
-    image: "/images/projects/kisan-sathi.svg",
-    imageAlt:
-      "Kisan Sathi Gemini Vision crop diagnosis and offline-first multilingual PWA",
+    image: "/images/projects/kisan-sathi-logo.png",
+    imageAlt: "Kisan Sathi official logo — green and gold wheat held by caring hands",
     accentColor: "#38B068",
     featured: true,
   },

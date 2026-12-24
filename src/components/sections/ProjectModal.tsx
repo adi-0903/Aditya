@@ -77,13 +77,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </button>
             </div>
 
-            <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-surface">
+            <div
+              className={`relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border ${
+                project.id === "kisan-sathi"
+                  ? "bg-[radial-gradient(circle_at_center,rgba(35,107,56,0.5)_0%,rgba(6,22,12,0.98)_76%)]"
+                  : "bg-surface"
+              }`}
+            >
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 fill
                 sizes="(max-width: 896px) 100vw, 896px"
-                className="object-cover"
+                className={
+                  project.id === "kisan-sathi"
+                    ? "object-contain p-10 drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
+                    : "object-cover"
+                }
               />
             </div>
 
