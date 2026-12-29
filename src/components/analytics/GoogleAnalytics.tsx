@@ -1,6 +1,4 @@
-import Script from "next/script";
-
-const DEFAULT_TAG_ID = "GTM-5LDFZVBL";
+const DEFAULT_TAG_ID = "G-SC74Z3Q6N2";
 const VALID_TAG_ID = /^(GTM|G|GT|AW|DC)-[A-Z0-9]+$/i;
 
 export function GoogleAnalytics() {
@@ -16,23 +14,19 @@ export function GoogleAnalytics() {
     ? `https://www.googletagmanager.com/gtm.js?id=${tagId}`
     : `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
 
+  const inlineScript = isGtmContainer
+    ? `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`
+    : `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${tagId}');`;
+
   return (
     <>
-      <Script src={scriptSrc} strategy="afterInteractive" />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {isGtmContainer
-          ? `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        `
-          : `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${tagId}');
-        `}
-      </Script>
+      <script async src={scriptSrc} />
+      <script dangerouslySetInnerHTML={{ __html: inlineScript }} />
     </>
   );
 }

@@ -139,8 +139,10 @@ export default function RootLayout({
       className={`dark ${displayFont.variable} ${sansFont.variable} ${monoFont.variable} ${serifFont.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased">
+      <head>
         <GoogleAnalytics />
+      </head>
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
